@@ -1,0 +1,246 @@
+/* ==========================================================================
+   RESET & BIẾN TOÀN CỤC (THEME CHỦ ĐẠO TỐI - CYBER TECH)
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+:root {
+    --bg-dark: #030712;
+    --card-bg: rgba(17, 24, 39, 0.7);
+    --text-main: #f3f4f6;
+    --text-muted: #9ca3af;
+    /* Dải màu Neon Phát Sáng */
+    --cyan-glow: #00f2fe;
+    --blue-glow: #4facfe;
+    --purple-glow: #7f00ff;
+}
+
+/* Định dạng nền trang động */
+body {
+    background-color: var(--bg-dark);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+    position: relative;
+    padding: 20px;
+}
+
+/* Tạo lớp nền ma trận hoặc lưới mờ ảo phía sau */
+.bg-grid {
+    position: absolute;
+    width: 200%;
+    height: 200%;
+    background-image: 
+        linear-gradient(rgba(0, 242, 254, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 242, 254, 0.03) 1px, transparent 1px);
+    background-size: 30px 30px;
+    transform: rotate(15deg);
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* ==========================================================================
+   CẤU TRÚC CARD CHÍNH (GLASSMORPHISM + GLOW)
+   ========================================================================== */
+.card-container {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    max-width: 400px;
+}
+
+/* Tạo một vầng hào quang phát sáng mờ ảo ở phía sau Card */
+.card-container::before {
+    content: '';
+    position: absolute;
+    top: -10px; left: -10px; right: -10px; bottom: -10px;
+    background: linear-gradient(45deg, var(--cyan-glow), var(--purple-glow));
+    border-radius: 24px;
+    z-index: -1;
+    filter: blur(25px);
+    opacity: 0.4;
+}
+
+.card {
+    background: var(--card-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 40px 30px;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.card:hover {
+    transform: translateY(-8px) scale(1.02);
+}
+
+/* ==========================================================================
+   CHI TIẾT THIẾT KẾ CÁC THÀNH PHẦN KHÔNG GIAN SỐ
+   ========================================================================== */
+
+/* Viền Avatar chuyển động phát sáng vô tận */
+.avatar-wrapper {
+    width: 120px;
+    height: 120px;
+    margin: 0 auto 25px;
+    position: relative;
+    border-radius: 50%;
+    padding: 4px;
+    background: linear-gradient(45deg, var(--cyan-glow), var(--purple-glow));
+    box-shadow: 0 0 20px rgba(0, 242, 254, 0.5);
+}
+
+.avatar {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    background: #0d1117;
+}
+
+.name {
+    color: var(--text-main);
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    margin-bottom: 8px;
+    text-shadow: 0 2px 10px rgba(255, 255, 255, 0.1);
+}
+
+/* Huy hiệu ngành nghề dạng nén viên nhộng */
+.subtitle-badge {
+    display: inline-block;
+    background: rgba(0, 242, 254, 0.1);
+    color: var(--cyan-glow);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 4px 14px;
+    border-radius: 50px;
+    border: 1px solid rgba(0, 242, 254, 0.3);
+    margin-bottom: 12px;
+}
+
+.school {
+    color: var(--text-muted);
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+.school i {
+    color: var(--blue-glow);
+    margin-right: 5px;
+}
+
+/* Định dạng lưới Kỹ năng (Badges Gradient) */
+.skills-grid {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 25px;
+}
+
+.badge {
+    color: white;
+    padding: 6px 14px;
+    border-radius: 12px;
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+}
+
+/* Các tone màu gradient độc lập cho từng badge */
+.badge-py { background: linear-gradient(135deg, #3776AB, #0072ff); }
+.badge-web { background: linear-gradient(135deg, #61DAFB, #aa00ff); }
+.badge-ai { background: linear-gradient(135deg, var(--purple-glow), #f43f5e); }
+
+.badge:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 8px 20px rgba(0, 242, 254, 0.4);
+}
+
+/* Khối mô tả kinh nghiệm (Hộp Glassmorphism phụ) */
+.experience-box {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    padding: 15px 20px;
+    text-align: left;
+    margin-bottom: 30px;
+}
+
+.experience-box p {
+    color: var(--text-main);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.highlight {
+    color: var(--cyan-glow);
+    font-weight: 600;
+}
+
+/* Hệ thống Social kết nối ở Footer của Card */
+.social-footer {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    padding-top: 25px;
+}
+
+.social-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--text-main);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 18px;
+    text-decoration: none;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.social-btn:hover {
+    color: var(--bg-dark);
+    background: var(--cyan-glow);
+    box-shadow: 0 0 15px var(--cyan-glow);
+    transform: translateY(-5px);
+}
+
+/* ==========================================================================
+   HỖ TRỢ ĐÁP ỨNG RESPONSIVE CHO MÀN HÌNH DI ĐỘNG RẤT NHỎ
+   ========================================================================== */
+@media (max-width: 400px) {
+    .card {
+        padding: 30px 20px;
+    }
+    .name {
+        font-size: 22px;
+    }
+    .avatar-wrapper {
+        width: 100px;
+        height: 100px;
+    }
+    .badge {
+        font-size: 10.5px;
+        padding: 5px 10px;
+    }
+    .experience-box p {
+        font-size: 12px;
+    }
+}
